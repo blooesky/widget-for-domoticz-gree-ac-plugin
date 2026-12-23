@@ -42,3 +42,11 @@ Compatibility
 Designed to work with the Domoticz Gree AC Plugin.
 
 Available features may vary depending on the air conditioner model, firmware and plugin configuration.
+
+Screenshots
+<img width="1252" height="315" alt="Screenshot 2026-12-23 at 13-45-19 Domoticz" src="https://github.com/user-attachments/assets/fc776742-0d95-4b34-a9b0-91bd8883b4fc" />
+
+
+Author
+4D
+
