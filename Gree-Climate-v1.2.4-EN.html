@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gree Climate</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5f8ff;font:14px system-ui;color-scheme:dark;--green:#57ecc1}main,dialog{background:linear-gradient(125deg,#203149,#101928 45%,#111827);border:1px solid #394658;border-radius:16px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));overflow:hidden}article{padding:12px 4%;box-shadow:0 0 0 .5px #475266;min-width:0}header,.row,footer{display:flex;align-items:center;gap:8px}strong{font-size:clamp(15px,2vw,20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}small{color:#bbcadc}b{color:#b6c4d5;background:#2c394d;border-radius:6px;padding:3px 7px;font-size:12px;white-space:nowrap}.on{color:var(--green);background:#11433c}button,input,select{font:inherit;color:inherit;background:linear-gradient(#29384e,#182234);border:1px solid #506079;border-radius:9px;padding:6px;min-width:0;min-height:34px}button,select{cursor:pointer}button:hover,select:hover{border-color:var(--green)}button:disabled,select:disabled{opacity:.42;cursor:default}option{background:#152338}.settings{margin-left:auto;background:none;border:none;font-size:20px;padding:0 4px;color:#c5d3e6}.stage{position:relative;height:clamp(110px,15vw,150px);display:grid;place-items:start center;padding-top:12px;isolation:isolate}.ac{width:84%;max-width:375px;aspect-ratio:4.15;max-height:100px;border-radius:5% 5% 6% 6% / 15% 15% 23% 23%;background:linear-gradient(95deg,#9ba3b0,transparent 4%,transparent 96%,#929aa6),linear-gradient(#fdfefe,#e0e4ea 11%,#bac0cb 79%,#eef1f7 81%,#787e89 83%,#b5bbc6 89%,#747c87);box-shadow:0 10px 19px #0009,inset 0 2px 3px white;position:relative}.ac:before{content:'GREE';position:absolute;left:45%;top:57%;font:bold italic 11px Arial;color:#272e3a;letter-spacing:-.4px}.ac:after{content:'';position:absolute;bottom:2%;left:5%;width:90%;height:10%;border-radius:0 0 8px 8px;background:linear-gradient(#727984,#cdd2db)}.active:after{background:linear-gradient(#101015,#32303a 60%,var(--air));box-shadow:0 3px 10px var(--air)}.ac span{position:absolute;right:9%;top:21%;font:18px monospace;color:white;text-shadow:0 0 5px white}.wind{position:absolute;top:97%;left:6%;width:88%;height:48%;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0%,var(--air) 5%,transparent 9%),linear-gradient(var(--air),transparent);mask-image:linear-gradient(black,transparent);filter:blur(4px);transform-origin:top;animation:flow 2s infinite ease-in-out alternate}@keyframes flow{from{transform:perspective(75px) rotateX(28deg) scaleY(.63);opacity:.48}to{transform:perspective(75px) rotateX(28deg);opacity:.83}}@media(prefers-reduced-motion:reduce){.wind{animation:none}}
+.row{justify-content:space-between;margin:6px 0}.temp button{font-size:22px;width:13%}.temp output{font-size:24px;font-weight:650;white-space:nowrap}.temp small{text-align:center}.row select,footer button{flex:1;width:0}footer button{font-size:13px}dialog{color:inherit;width:min(510px,98vw);padding:14px;max-height:96dvh}dialog::backdrop{background:#030912bb}label{display:grid;grid-template-columns:32% 68%;align-items:center;margin:5px 0}fieldset{border:1px solid #485b72;border-radius:10px;margin:12px 0;min-width:0}#error,#msg{color:#ffcb86}#msg:not(:empty){background:#152237;padding:6px;text-align:center}p{color:#b8c8dd;font-size:13px}#msg:empty{display:none}
+#found label{display:flex;gap:10px;padding:4px 10px;background:#1f3146;border-radius:8px}input[type=checkbox]{accent-color:#57ecc1;width:18px}summary{cursor:pointer;color:#a6d9fc;padding:8px 0}#error{position:sticky;bottom:0;background:#152237}fieldset{padding:9px}#found small{margin-left:auto}.temp button[data-k="1"]{display:grid;place-items:center;min-width:38px;height:44px;padding:4px;color:#f4f8ff}.temp button[data-k="1"].on{color:#57ecc1;border-color:#42b89a}.temp button[data-k="1"]:disabled{opacity:.7}.temp svg{pointer-events:none;display:block}
+header strong{flex:1;min-width:0}header .meter{flex:none;color:#ffd178;font-size:15px;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}header .meter.missing{color:#ffb19a}
+main{width:calc(100% - 10px);margin:auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;background:none;border:0;border-radius:0;overflow:visible}
+.panel{container-type:inline-size;min-width:0}
+article{
+ display:grid;grid-template-columns:minmax(0,1fr);
+ grid-template-rows:12fr 40fr 18fr 15fr 15fr;
+ height:clamp(222px,min(47.619cqw,100dvh),340px);
+ padding:clamp(5px,1.25cqw,10px) 3.8%;gap:clamp(3px,.75cqw,6px);
+ border-radius:3cqw;overflow:hidden;
+ background:radial-gradient(ellipse at 29% 56%,#283952,transparent 58%),linear-gradient(145deg,#192336,#101622 74%);
+ box-shadow:inset 0 0 0 1px #354057;
+ font:clamp(12px,2.8cqw,16px) "Segoe UI",system-ui,sans-serif
+}
+article>*{min-width:0;min-height:0;gap:clamp(4px,1.5cqw,10px)}
+article strong{font-size:clamp(13px,3.4cqw,21px)}
+article b{font-size:clamp(10px,2.3cqw,14px);padding:2px 6px}
+article .meter{font-size:clamp(12px,3cqw,17px)}
+article .row{margin:0}
+article button,article select,article footer button,article .temp button[data-k="1"]{height:100%;min-height:0;padding:0 4px;font-size:inherit;border-radius:7px}
+article .settings{font-size:19px;min-width:26px;line-height:1}
+article .temp button{font-size:21px}
+.temp output{font-size:clamp(17px,4.6cqw,27px)}
+.temp svg{width:20px;height:20px}
+.temp small{white-space:nowrap;font-size:clamp(11px,2.6cqw,15px)}
+.stage{height:auto;container-type:size;padding:0;overflow:hidden}
+.ac{width:min(88%,304cqh);max-width:none;max-height:none;top:3cqh}
+.ac:before{font-size:clamp(8px,12cqh,13px)}
+.ac span{font-size:clamp(12px,18cqh,20px)}
+@container(max-width:365px){
+ article{padding:5px 3%}
+ article header{gap:4px}
+ article b{padding:2px 4px}
+ article select{padding:0 1px}
+}
+@container(max-width:250px){
+ article{height:260px;grid-template-rows:48px 65px 1fr 30px 30px}
+ article header{flex-wrap:wrap}
+ article strong{flex-basis:100%}
+ article .settings{height:23px}
+ article .temp{display:grid;grid-template-columns:1fr 2fr 1fr 1fr}
+ article .temp button{width:100%}
+ .temp small{grid-row:2;grid-column:1/-1}
+ .temp small br{display:none}
+}
+</style>
+<main id="cards"></main><div id="msg" role="status"></div>
+<dialog id="dlg"><header><strong>Gree settings · 1.2.4</strong><button class="settings" id="close">×</button></header>
+<p>Select your units or enter the ID from Setup → Hardware. Check the device assignments before saving. Selecting any mode other than Off turns the unit on.</p>
+<button id="reload">Reload devices</button> <small id="info"></small>
+<div id="found"></div><div class="row"><input id="hid" type="number" placeholder="Hardware ID" min="1" style="flex:1"><button id="lookup">Add by ID</button></div><div id="fields"></div><button id="add">＋ Manual setup</button>
+<p id="error"></p><div class="row"><small>Settings are stored in this browser</small><button class="on" id="save">Save</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), key='gree-v1:'+location.pathname+location.search, labels=['','Power','Mode','Set Temp','Room Temp','Fan','Swing Vertical','Light','Turbo'], modes=['Off','Auto','Cool','Dry','Fan only','Heat'], fans=['Auto','Low','Medium Low','Medium','Medium High','High'];
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+let units=[],devices=[],url,live=false,busy=false,draft=[],timer,seq=0;
+try{units=JSON.parse(localStorage.getItem(key))||[]}catch{}
+const demo=[{name:'Gree Fairy · Entrance',step:1,v:[null,true,50,23,22.4,50,true,true,false]},{name:'Gree Amber · Living room',step:1,v:[null,false,0,23,21.8,40,false,false,false]}];
+const find=id=>devices.find(d=>String(d.idx)===String(id)), valid=d=>d&&!['true','1'].includes(String(d.HaveTimeout).toLowerCase());
+function read(u,k){
+ if(u.v)return u.v[k];
+ const d=find(u[k]);if(!live||!valid(d)||(u.hw&&hw(d)!==u.hw))return null;
+ if(k===2||k===5){let v=d.LevelInt??d.Level;return v!=null&&v!==''&&[0,10,20,30,40,50].includes(+v)?+v:null}
+ if(k===3||k===4){let n=parseFloat(String(k===3?d.SetPoint??d.Setpoint??d.Data:d.Temp??d.Data).replace(',','.'));return Number.isFinite(n)&&(k===4||n>=16&&n<=30)?n:null}
+ return ({On:true,Off:false})[d.Status??d.Data]??null
+}
+const fmt=v=>v==null?'—':String(v);
+let previous="";function render(){
+ const html=(units.length?units:demo).map((u,i)=>{
+ let [_,power,mode,t,r,f]=labels.map((_,k)=>read(u,k)),air=mode===50?'#ff9b43':mode===20?'#49bcff':'#8ce9e8';
+ function btn(k,s,val,active=false,disabled=false){return '<button '+(k===1?'aria-label="Power" title="Turn on or off" ':'')+'data-k="'+k+'" data-v="'+val+'" class="'+(active?'on':'')+'" '+(disabled||busy||read(u,k)==null?'disabled':'')+'>'+s+'</button>'}
+ function menu(k,list,v,title){return '<select aria-label="'+title+'" data-k="'+k+'" '+(busy||v==null?'disabled':'')+'>'+(v==null?'<option>—</option>':list.map((s,j)=>'<option value="'+j*10+'" '+(j*10===v?'selected':'')+'>'+title+' · '+s+'</option>').join(''))+'</select>'}
+ return `<div class="panel"><article data-i="${i}"><header><strong title="${esc(u.name)}">${esc(u.name)}</strong><b class="${power?'on':''}">${power==null?'—':power?'ON':'OFF'}</b>${watts(u)}${u.v?'<small>DEMO</small>':''}<button class="settings" aria-label="Settings">⚙</button></header>
+ <div class="stage"><div class="ac ${power?'active':''}" style="--air:${air}">${power&&read(u,7)===true&&t!=null?'<span>'+fmt(t)+'°</span>':''}${power?'<div class="wind"></div>':''}</div></div>
+ <div class="row temp">${btn(3,'−',t-u.step,false,t-u.step<16)}<output>${fmt(t)} °C</output>${btn(3,'+',t+u.step,false,t+u.step>30)}<small>Room <br>${fmt(r)} °C</small>${btn(1,'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v10 M6.5 5.2a9 9 0 1 0 11 0"/></svg>',+!power,power)}</div>
+ <div class="row">${menu(2,modes,mode,'Mode')}${menu(5,fans,f,'Fan')}</div><footer>${['Swing','Display','Turbo'].map((s,j)=>btn(j+6,s,+!read(u,j+6),read(u,j+6))).join('')}</footer></article></div>`
+ }).join('');
+ if(previous!==html && !$('cards').querySelector('select:focus'))$('cards').innerHTML=previous=html
+}
+async function request(path,args){
+ let a=new URL(path);a.search=new URLSearchParams({type:'command',...args});
+ let res=await fetch(a,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(6000)});
+ if(!res.ok)throw Error('HTTP '+res.status);
+ let data=await res.json();if(data.status!=='OK')throw Error(data.message||'Domoticz rejected the request');return data
+}
+async function discover(){
+ if(location.protocol==='file:')throw Error('Open the widget in Domoticz to load device IDs.');
+ let a=new URL('json.htm',document.baseURI);
+ while(true){
+ try{let data=await request(a,{param:'getdevices',filter:'all',displayhidden:1,order:'Name'});if(Array.isArray(data.result)){url=a;return data.result}}catch(e){if(url)throw e}
+ if(a.pathname==='/json.htm')throw Error('Could not find json.htm. Check your Domoticz session and active devices.');
+ a=new URL('../json.htm',a)
+ }}
+async function refresh(){
+ if(busy||$('dlg').open||!units.length)return;
+ let n=++seq;
+ try{let list=url?(await request(url,{param:'getdevices',filter:'all',displayhidden:1,order:'Name'})).result:await discover();
+ if(n!==seq)return;if(!Array.isArray(list))throw Error('Device list unavailable');
+ devices=list;live=true;$('msg').textContent=units.some(u=>read(u,1)==null)?'Power status unavailable. Check the device IDs (IDX).':''
+ }catch(e){if(n!==seq)return;live=false;$('msg').textContent=e.message}
+ render()
+}
+async function act(el){
+ const u=(units.length?units:demo)[el.closest('article').dataset.i],k=+el.dataset.k,v=+(el.dataset.v??el.value);
+ el.blur();previous="";if(busy||read(u,k)==null)return;
+ if(u.v){u.v[k]=k===1||k>=6?!!v:v;if(k===2)u.v[1]=!!v;if(k===1)u.v[2]=v?50:0;render();return}
+ if(!live||!url)return;
+ const args=k===3?{param:'setsetpoint',setpoint:v}:k===2||k===5?{param:'switchlight',switchcmd:'Set Level',level:v}:{param:'switchlight',switchcmd:v?'On':'Off'};
+ busy=true;seq++;render();$('msg').textContent='Sending…';
+ try{await request(url,{...args,idx:u[k]});await new Promise(r=>setTimeout(r,850));busy=false;await refresh()}
+ catch(e){busy=false;$('msg').textContent='Command not confirmed · '+e.message;render()}
+}
+$('cards').onclick=e=>{if(e.target.matches('.settings'))openSettings();else if(e.target.closest('button[data-k]'))act(e.target.closest('button[data-k]'))};
+$('cards').onchange=e=>act(e.target);
+function hardware(d){return d?.HardwareID??d?.HardwareId??d?.HardwareIdx??d?.HardwareIDidx}
+function role(d){
+ let n=(d.Name||'').trim();
+ return labels.findIndex((s,i)=>i&&n.toLowerCase().endsWith('gree '+s.toLowerCase()))
+}
+function compatible(d,k){
+ if(!d)return false;
+ let r=role(d);if(r>0)return r===k;
+ let t=[d.Type,d.SubType,d.SwitchType].join(' ');
+ if(/selector/i.test(t)||d.LevelNames)return k===2||k===5;
+ if(/setpoint|thermostat/i.test(t))return k===3;
+ if(/temp/i.test(t))return k===4;
+ if(/switch|lighting|on.off/i.test(t)||/^(On|Off)$/.test(d.Status))return [1,6,7,8].includes(k);
+ return !t.trim()||+d.Unit===k
+}
+const hw=d=>String(hardware(d)??''), names=[...labels,'Raw Status'];
+let groups=new Map(),loading=0;
+function powerValue(d){
+ const unit=String(d.ValueUnits||d.UnitName||d.Units||'').trim();
+ const type=[d.Type,d.SubType].join(' ');
+ for(const key of ['Usage','Power','Watts','Watt','UsageWatt','ActualPower','Data','sValue']){
+  const raw=String(d[key]??'').trim().replace(/(\d)[\s\u00a0\u202f]+(?=\d)/g,'$1');
+  if(!raw)continue;
+  const m=raw.match(/(?:^|[^\d.,])([+-]?\d+(?:[.,]\d+)?)\s*(k?w(?:att[s]?)?)\b/i);
+  if(m)return Number(m[1].replace(',','.'))*(/^k/i.test(m[2])?1000:1);
+  let num=raw;
+  if(/^(energy|power)/i.test(type)&&raw.includes(';'))num=raw.split(';')[0];
+  if(!/^[+-]?\d+(?:[.,]\d+)?$/.test(num))continue;
+  if(['Data','sValue'].includes(key)&&!/^k?w$/i.test(unit)&&!/(^power\b|electric.*instant|instant.*counter|^energy\b|\bwatt\b)/i.test(type))continue;
+  if(/^k?wh$/i.test(unit)&&['Data','sValue'].includes(key))continue;
+  return Number(num.replace(',','.'))*(/^kw$/i.test(unit)&&!['Watts','Watt','UsageWatt'].includes(key)?1000:1)
+ }
+ return null
+}
+function watts(u){
+ if(!u.meter)return '';
+ const d=find(u.meter),w=live&&valid(d)?powerValue(d):null;
+ const reason=!live?'No connection':!d?'Device ID not found':!valid(d)?'Sensor timed out':'No current power reading in W or kW';
+ const text=w==null?'— W':Math.abs(w)>=1000?fmt(+(w/1000).toFixed(3))+' kW':fmt(+w.toFixed(2))+' W';
+ return '<span class="meter'+(w==null?' missing':'')+'" title="Power draw · IDX '+esc(u.meter)+(w==null?' · '+reason:'')+'">'+text+'</span>'
+}
+function detect(list){
+ groups=new Map();
+ function group(id){
+ if(!groups.has(id))groups.set(id,{id,rows:[],name:'',gree:false});
+ return groups.get(id)
+ }
+ for(let d of list){
+ let id=String(d.idx??d.ID);if(!(+id>0))continue;
+ let g=group(id);g.name=d.Name;g.gree=/gree[ _-]*ac/i.test([d.Extra,d.Key,d.PluginKey,d.TypeName].join(' '))
+ }
+ for(let d of devices){
+ let id=hw(d);if(!(+id>0))continue;
+ let g=group(id);g.rows.push(d);g.name ||=d.HardwareName;
+ if(/\bgree/i.test([d.HardwareType,d.HardwareName,d.Name].join(' ')))g.gree=true
+ }
+ for(let g of groups.values()){
+ g.map={};g.name ||= 'AC '+g.id;
+ for(let k=1;k<=9;k++){
+ let a=g.rows.filter(d=>+d.Unit===k);
+ if(!a.length)a=g.rows.filter(d=>!(+d.Unit>0)&&String(d.Name).toLowerCase().endsWith('gree '+names[k].toLowerCase()));
+ if(a.length===1)g.map[k]=String(a[0].idx)
+ }
+ g.count=Object.keys(g.map).length;
+ if(!g.gree&&g.count>=8&&[2,5].every(k=>/selector/i.test(find(g.map[k])?.SwitchType))&&/setpoint/i.test(find(g.map[3])?.Type))g.gree=true
+ }
+}
+function attach(id){
+ let g=groups.get(id);
+ if(!g?.rows.length){$('error').textContent='Hardware ID '+id+' has no visible devices. Check the ID or use manual setup.';return}
+ if(draft.some(u=>u.hw===id))return;
+ if(!g.gree&&!confirm('Gree plugin not recognized. Is '+g.name+' your Gree unit?'))return;
+ draft.push({name:g.name,step:1,hw:id,...g.map});$('error').textContent='';fields()
+}
+$('lookup').onclick=()=>attach($('hid').value);
+$('found').onchange=e=>{let id=e.target.value;if(e.target.checked)attach(id);else{draft=draft.filter(u=>u.hw!==id);fields()}};
+function options(u,k){
+ let rows=devices.filter(d=>String(d.idx)===u[k]||(k==='meter'?d.Usage!=null||powerValue(d)!=null:(!u.hw||hw(d)===u.hw)&&(compatible(d,k)||+d.Unit===k)));
+ return '<label>'+(names[k]||'Power draw')+'<select data-key="'+k+'"><option value="">— optional —</option>'+(u[k]&&!find(u[k])?'<option selected value="'+esc(u[k])+'">'+esc(u[k])+' · missing</option>':'')+rows.map(d=>'<option value="'+esc(d.idx)+'" '+(String(d.idx)===u[k]?'selected':'')+'>'+esc(d.idx)+' · '+esc(d.Name)+' ('+esc(d.HardwareName||hw(d))+')</option>').join('')+'</select></label>'
+}
+function fields(){
+ $('found').innerHTML=[...groups.values()].filter(g=>g.gree&&g.rows.length).map(g=>'<label><input type="checkbox" value="'+esc(g.id)+'" '+(draft.some(u=>u.hw===g.id)?'checked':'')+'>'+esc(g.id)+' · '+esc(g.name)+'<small>'+g.count+'/9</small></label>').join('');
+
+ $('fields').innerHTML=draft.map((u,i)=>`<fieldset data-i="${i}"><div class="row"><strong>Unit ${i+1}</strong><button data-remove="${i}">Remove</button></div><small>Hardware ID ${esc(u.hw||'manual')} · ${names.filter((_,k)=>k&&find(u[k])).length}/9 detected</small><label>Name<input data-key="name" maxlength="45" value="${esc(u.name)}"></label><label>Step (°C)<select data-key="step"><option value="1">1 °C</option><option value="0.5" ${u.step==.5?'selected':''}>0.5 °C (requires plugin support)</option></select></label>${options(u,'meter')}<details ${!u[1]?'open':''}><summary>Review or edit device IDs (IDX)</summary>${labels.slice(1).map((_,j)=>options(u,j+1)).join('')}<small>Raw Status · ${esc(u[9]||'—')} (diagnostics)</small></details></fieldset>`).join('')
+}
+$('fields').oninput=e=>{
+ const el=e.target,k=el.dataset.key,u=draft[el.closest('fieldset').dataset.i];u[k]=k==='step'?+el.value:el.value;
+ if(k==='1'&&!u.hw){
+ let id=hardware(find(u[1]));
+ for(let j=2;j<=8;j++){let matches=devices.filter(d=>id!=null&&+id>0&&String(hardware(d))===String(id)&&compatible(d,j)&&(role(d)===j||(+d.Unit===j&&+find(u[1])?.Unit===1)));u[j]=matches.length===1?String(matches[0].idx):''}
+ fields()
+ }};
+$('fields').onclick=e=>{if(e.target.dataset.remove!=null){draft.splice(+e.target.dataset.remove,1);fields()}};
+$('add').onclick=()=>{draft.push({name:'Gree '+(draft.length+1),step:1});fields()};
+async function reload(){
+ let n=++loading;$('info').textContent='Searching…';$('error').textContent='';
+ try{let list=await discover(),meta=[];
+ try{meta=(await request(url,{param:'gethardware'})).result||[]}catch{}
+ if(n!==loading||!$('dlg').open)return;
+ devices=list;detect(Array.isArray(meta)?meta:[]);
+ for(let u of draft){u.hw ||=hw(find(u[1]));let g=groups.get(u.hw);if(g)for(let k=1;k<=9;k++)if(!u[k]&&g.map[k]&&!(k in u))u[k]=g.map[k]}
+ $('info').textContent=[...groups.values()].filter(g=>g.gree&&g.rows.length).length+' Gree units · '+list.length+' devices';fields()
+ }catch(e){$('error').textContent=e.message;$('info').textContent=''}
+}
+function openSettings(){if(busy)return;seq++;draft=structuredClone(units);fields();$('dlg').showModal();reload()}
+$('close').onclick=()=>$('dlg').close();$('reload').onclick=reload;
+$('dlg').onclose=()=>{render();refresh()};
+$('save').onclick=()=>{
+ $('fields').querySelectorAll('[data-key="meter"]').forEach((el,i)=>draft[i].meter=el.value);
+ let seen=new Set();
+ let selected=draft.filter(u=>u.hw||labels.some((_,k)=>u[k]));if(!selected.length)return $('error').textContent='Select a Power switch for at least one unit.';
+ for(const u of selected){
+ u.hw ||=hw(find(u[1]));
+ if(!u[1]||!u.name.trim())return $('error').textContent='Select a Power switch and enter a name for each unit, or remove unused units.';
+ for(let k=1;k<=8;k++)if(u[k]){
+ let d=find(u[k]),h=hardware(find(u[1]));
+ if(!d||seen.has(u[k])||(+h>0&&String(hardware(d))!==String(h))||(u.hw&&hw(d)!==u.hw)||(!(u.hw&&+d.Unit===k)&&!compatible(d,k)))return $('error').textContent='Check IDX '+u[k]+' · '+labels[k]+' for '+u.name+'. The device is missing, assigned twice, or incompatible.';
+ seen.add(u[k])
+ }}
+ try{localStorage.setItem(key,JSON.stringify(selected))}catch{return $('error').textContent='Your browser blocked local storage.'}
+ units=selected;live=false;$('msg').textContent='';$('dlg').close()
+};
+render();refresh();setInterval(()=>{if(!document.hidden)refresh()},5000)
+</script></html>
