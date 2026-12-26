@@ -1,5 +1,7 @@
-Gree Climate Widget for Domoticz Dynamic Dashboard
+Gree Climate Widget for Domoticz Dynamic Dashboard.
+
 Works with Domoticz Gree AC Plugin. https://github.com/blooesky/Domoticz-Gree-Ac
+
 A modern, responsive HTML widget designed for Domoticz, providing an intuitive interface for monitoring and controlling Gree air conditioners directly from your dashboard.
 
 The widget features a dark-themed design, animated airflow effects, real-time device status and individual controls for multiple air conditioning units.
